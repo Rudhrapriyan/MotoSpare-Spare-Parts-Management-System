@@ -22,3 +22,41 @@ def index(request):
         'brand': distinct_brands,
     }
     return render(request, 'motospare/index.html', context)
+
+
+# views.py (update the view to handle form submission)
+def search(request):
+    # Get form data
+    model_year = request.GET.get('model_year')
+    fluid_type = request.GET.get('fluid_type')
+    brand = request.GET.get('brand')
+    part_name = request.GET.get('part_name')
+    vehicle_type = request.GET.get('vehicle_type')
+    price = request.GET.get('price')
+
+    # Filter the cars based on the provided parameters
+    cars = MotorSparePart.objects.all()
+
+    if model_year and model_year != "default":
+        cars = cars.filter(model_year=int(model_year))  # Ensure integer comparison
+    if fluid_type and fluid_type != "default":
+        cars = cars.filter(fluid_type__iexact=fluid_type)  # Case-insensitive match
+    if brand and brand != "default":
+        cars = cars.filter(brand__iexact=brand)
+    if part_name and part_name != "default":
+        cars = cars.filter(part_name__icontains=part_name)  # Partial match
+    if vehicle_type and vehicle_type != "default":
+        cars = cars.filter(vehicle_type__iexact=vehicle_type)
+    if price and price != "default":
+        try:
+            cars = cars.filter(price=int(price))  # Ensure integer comparison
+        except ValueError:
+            pass
+
+    for car in cars:
+        if car.product_picture:
+            car.image_url = car.product_picture.url
+        else:
+            car.image_url = None
+
+    return render(request, 'motospare/product-index.html', {'cars': cars})
