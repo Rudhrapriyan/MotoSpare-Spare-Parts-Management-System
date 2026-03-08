@@ -60,3 +60,11 @@ def search(request):
             car.image_url = None
 
     return render(request, 'motospare/product-index.html', {'cars': cars})
+
+
+def checkout(request):
+    cart = request.session.get('cart', {})  # Get cart from session (default to empty)
+    
+    total_price = sum(item['price'] * item['quantity'] for item in cart.values())  # Calculate total price
+
+    return render(request, 'motospare/checkout.html', {'cart': cart, 'total_price': total_price})
