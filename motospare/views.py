@@ -99,3 +99,10 @@ def add_to_cart(request):
     request.session.modified = True  # Mark session as modified
 
     return JsonResponse({'message': 'Item added', 'cart': cart})
+
+
+
+def clear_cart(request):
+    request.session['cart'] = {}  # Clear cart session
+    request.session.modified = True  # Ensure session updates
+    return redirect('home')  # Redirect to home page
