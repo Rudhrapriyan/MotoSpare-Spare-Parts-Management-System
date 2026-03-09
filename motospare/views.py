@@ -68,3 +68,34 @@ def checkout(request):
     total_price = sum(item['price'] * item['quantity'] for item in cart.values())  # Calculate total price
 
     return render(request, 'motospare/checkout.html', {'cart': cart, 'total_price': total_price})
+
+
+
+def add_to_cart(request):
+    id = request.GET.get('part_id')  # Get item ID from request
+    quantity = int(request.GET.get('quantity', 1))  # Default to 1 if not provided
+
+    if 'cart' not in request.session:
+        request.session['cart'] = {}  # Initialize cart
+
+    cart = request.session['cart']
+
+    if id in cart:
+        cart[id]['quantity'] += quantity  # Increase quantity
+    else:
+        try:
+            part = MotorSparePart.objects.get(id=id)
+            cart[id] = {
+                'part_name': part.part_name,
+                'brand': part.brand,
+                'vehicle_type': part.vehicle_type,
+                'price': part.price,
+                'quantity': quantity,
+            }
+        except MotorSparePart.DoesNotExist:
+            return JsonResponse({'error': 'Item not found'}, status=404)
+
+    request.session['cart'] = cart  # Save cart in session
+    request.session.modified = True  # Mark session as modified
+
+    return JsonResponse({'message': 'Item added', 'cart': cart})
