@@ -10,3 +10,12 @@ body {
     padding: 0;
 }
 
+/* Main Container */
+.container {
+    display: flex;
+    max-width: 1000px;
+    margin: 40px auto;
+    gap: 20px;
+    padding: 20px;
+}
+
