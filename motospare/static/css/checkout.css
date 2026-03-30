@@ -19,3 +19,12 @@ body {
     padding: 20px;
 }
 
+/* Checkout Steps */
+.checkout-steps {
+    width: 60%;
+    padding: 20px;
+    border-radius: 12px;
+    background: #FFFFFF; /* White */
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+}
+
