@@ -104,3 +104,16 @@ input:focus, select:focus {
     box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
 }
 
+/* Cart Summary */
+.cart-summary {
+    width: 70%;
+    padding: 20px;
+    background: #FFFFFF;
+    border-radius: 12px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.cart-summary h2 {
+    color: #333;
+}
+
