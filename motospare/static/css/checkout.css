@@ -64,3 +64,22 @@ body {
     display: block;
 }
 
+/* Input Fields */
+input, select {
+    width: 80%;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: 1px solid #DDDDDD;
+    font-size: 1em;
+    background: #F8F8F8;
+    color: #333;
+    transition: all 0.3s ease-in-out;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border: 1px solid #AAAAAA;
+    box-shadow: 0 0 5px rgba(100, 100, 100, 0.2);
+}
+
