@@ -145,3 +145,14 @@ input:focus, select:focus {
     margin-right: 10px;
 }
 
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    
+    .checkout-steps, .cart-summary {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+}
