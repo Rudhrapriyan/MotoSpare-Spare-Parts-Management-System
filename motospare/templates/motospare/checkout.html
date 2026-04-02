@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+<title>Checkout</title>
+<link rel="stylesheet" href="{% static 'css/checkout.css' %}">
+</head>
+<body>
+  <div class="container" style="align-content: center; justify-content: center;">
+    <div class="checkout-steps">
+      <div class="accordion-item active" id="shipping-address">
+        <h2>Shipping Address</h2>
+        <div class="content">
+          <form id="shipping-form">
+            <input type="text" id="address1" placeholder="Address Line 1" required>
+            <span class="warning" id="warn-address1">This field is required</span>
+            <input type="text" id="address2" placeholder="Address Line 2" required>
+            <span class="warning" id="warn-address2">This field is required</span>
+            <input type="text" id="city" placeholder="City" required>
+            <span class="warning" id="warn-city">This field is required</span>
+            <input type="text" id="state" placeholder="State" required>
+            <span class="warning" id="warn-state">This field is required</span>
+            <input type="text" id="zip" placeholder="Zip Code" required>
+            <span class="warning" id="warn-zip">This field is required</span>
+          </form>
+          <button class="continue-btn" id="continue-address" disabled>Continue</button>
+        </div>
+      </div>
+      <div class="accordion-item" id="shipping-method" style="display: none;">
+        <h2>Shipping Method</h2>
+        <div class="content">
+          <select id="shipping-options" required>
+            <option value="">Select a Shipping Method</option>
+            <option value="standard">Standard Shipping</option>
+            <option value="express">Express Shipping</option>
+          </select>
+          <span class="warning" id="warn-shipping">Please select a shipping method</span>
+          <button class="continue-btn" id="continue-shipping" disabled>Continue</button>
+        </div>
+      </div>
+      <div class="accordion-item" id="payment" style="display: none;">
+        <h2>Payment</h2>
+        <div class="content">
+          <input type="text" id="card-number" placeholder="Card Number" required>
+          <span class="warning" id="warn-card-number">This field is required</span>
+          <input type="text" id="expiry" placeholder="Expiry Date" required>
+          <span class="warning" id="warn-expiry">This field is required</span>
+          <input type="text" id="cvv" placeholder="CVV" required>
+          <span class="warning" id="warn-cvv">This field is required</span>
+          <button class="continue-btn" id="continue-payment" disabled>Continue</button>
+        </div>
+      </div>
+      <div class="accordion-item" id="review" style="display: none;">
+        <h2>Review & Place Order</h2>
+        <div class="content">
+          <div class="cart-summary">
+            {% block content %}
+            <h2>Cart Summary</h2>
+            <ul id="cart-items">
+            {% if cart %}
+                <table border="1" id="cart-table">
+                    <tr>
+                        <th>Part Name</th>
+                        <th>Brand</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Total</th>
+                    </tr>
+                    {% for key, item in cart.items %}
+                    <tr class="cart-item" data-price="{{ item.price }}" data-quantity="{{ item.quantity }}">
+                        <td>{{ item.part_name }}</td>
+                        <td>{{ item.brand }}</td>
+                        <td>₹{{ item.price }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td class="total-price">₹0</td>  <!-- JavaScript will update this -->
+                    </tr>
+                    {% endfor %}
+                </table>
+            
+                <h3>Total Price: ₹<span id="grand-total">0</span></h3>
+            {% else %}
+                <p>Your cart is empty.</p>
+            {% endif %}
+            
+            <script>
+                document.addEventListener("DOMContentLoaded", function () {
+                    let grandTotal = 0;
+            
+                    document.querySelectorAll(".cart-item").forEach(row => {
+                        let price = parseFloat(row.getAttribute("data-price"));
+                        let quantity = parseInt(row.getAttribute("data-quantity"));
+                        let total = price * quantity;
+            
+                        row.querySelector(".total-price").innerText = "₹" + total;
+                        grandTotal += total;
+                    });
+            
+                    document.getElementById("grand-total").innerText = grandTotal;
+                });
+            </script>
+            
+            {% endblock %}
+            </ul>
+           </div>
+          <button class="place-order-btn">Place Order</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="{% static 'js/checkout.js' %}" type="text/javascript"></script>
+  <script>
+    function validateForm(formId, buttonId) {
+      const form = document.getElementById(formId);
+      const button = document.getElementById(buttonId);
+      const inputs = form.querySelectorAll("input");
+      function checkFields() {
+        let allFilled = true;
+        inputs.forEach(input => {
+          const warning = document.getElementById(`warn-${input.id}`);
+          if (input.value.trim() === "") {
+            warning.style.display = "block";
+            allFilled = false;
+          } else {
+            warning.style.display = "none";
+          }
+        });
+        button.disabled = !allFilled;
+      }
+      inputs.forEach(input => {
+        input.addEventListener("input", checkFields);
+      });
+      checkFields();
+    }
+    validateForm('shipping-form', 'continue-address');
+    document.getElementById('continue-address').addEventListener('click', function() {
+      document.getElementById('shipping-method').style.display = 'block';
+    });
+    document.getElementById('shipping-options').addEventListener('change', function () {
+      document.getElementById('warn-shipping').style.display = this.value ? "none" : "block";
+      document.getElementById('continue-shipping').disabled = !this.value;
+    });
+    document.getElementById('continue-shipping').addEventListener('click', function() {
+      document.getElementById('payment').style.display = 'block';
+    });
+    validateForm('payment', 'continue-payment');
+    document.getElementById('continue-payment').addEventListener('click', function() {
+      document.getElementById('review').style.display = 'block';
+    });
+  </script>
+
