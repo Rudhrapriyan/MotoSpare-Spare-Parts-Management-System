@@ -61,3 +61,147 @@
             <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
         <![endif]-->
 	
+		<!--welcome-hero start -->
+		<section id="home" class="welcome-hero">
+
+			<!-- top-area Start -->
+			<div class="top-area">
+				<div class="header-area">
+					<!-- Start Navigation -->
+				    <nav class="navbar navbar-default bootsnav  navbar-sticky navbar-scrollspy"  data-minus-value-desktop="70" data-minus-value-mobile="55" data-speed="1000">
+
+				        <div class="container">
+
+				            <!-- Start Header Navigation -->
+				            <div class="navbar-header">
+				                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar-menu">
+				                    <i class="fa fa-bars"></i>
+				                </button>
+				                <a class="navbar-brand" href="/">MOTOSPARE<span></span></a>
+
+				            </div><!--/.navbar-header-->
+				            <!-- End Header Navigation -->
+
+				            <!-- Collect the nav links, forms, and other content for toggling -->
+				            <div class="collapse navbar-collapse menu-ui-design" id="navbar-menu">
+				                <ul class="nav navbar-nav navbar-right" data-in="fadeInDown" data-out="fadeOutUp">
+				                    <li class=" scroll active"><a href="#home">Home</a></li>
+				                    <li class="scroll"><a href="#model-search">car spares</a></li>
+				                    <!-- <li class="scroll"><a href="#featured-cars">Tracking</a></li>
+				                    <li class="scroll"><a href="#new-cars">spare by bikes</a></li> -->
+				                    <li class="scroll"><a href="#brand">Brands</a></li> 
+				                    <li class="scroll"><a href="#contact">contact</a></li>
+				                </ul><!--/.nav -->
+				            </div><!-- /.navbar-collapse -->
+				        </div><!--/.container-->
+				    </nav><!--/nav-->
+				    <!-- End Navigation -->
+				</div><!--/.header-area-->
+			    <div class="clearfix"></div>
+
+			</div><!-- /.top-area-->
+			<!-- top-area End -->
+
+			<div class="container">
+				<div class="welcome-hero-txt">
+					<h2>"Your car's deserves the best care we deliver it." Fast,simple and easy</h2>
+					<p>
+						get your desired spare part's for your car's and bike's in resonable price
+					</p>
+				</div>
+			</div>
+
+			<div class="container">
+				<div class="row">
+					<div class="col-md-12">
+						<div class="model-search-content" id="model-search">
+							<div class="row">
+								<form method="GET" action="{% url 'search' %}">
+									<div class="col-md-offset-1 col-md-2 col-sm-12">
+										<div class="single-model-search">
+											<h2>select year</h2>
+											<div class="model-select-icon">
+												<select class="form-control" name="year">
+													<option value="default">Year</option>
+													{% for model_year in model_year %}
+														<option value="{{ model_year }}">{{ model_year }}</option>
+													{% endfor %}
+												</select>
+											</div>
+										</div>
+										<div class="single-model-search">
+											<h2>Fluid/engine oil</h2>
+											<div class="model-select-icon">
+												<select class="form-control" name="fluid_type">
+													<option value="default">FluidType</option>
+													{% for fluid_type in fluid_type %}
+														<option value="{{ fluid_type }}">{{ fluid_type }}</option>
+													{% endfor %}
+												</select>
+											</div>
+										</div>
+									</div>
+									<div class="col-md-offset-1 col-md-2 col-sm-12">
+										<div class="single-model-search">
+											<h2>select make</h2>
+											<div class="model-select-icon">
+												<select class="form-control" name="brand">
+													<option value="default">Brand</option>
+													{% for brand in brand %}
+														<option value="{{ brand }}">{{ brand }}</option>
+													{% endfor %}
+												</select>
+											</div>
+										</div>
+										<div class="single-model-search">
+											<h2>Accessories</h2>
+											<div class="model-select-icon">
+												<select class="form-control" name="part_name">
+													<option value="default">Accessory</option>
+													{% for part_name in part_name %}
+														<option value="{{ part_name }}">{{ part_name }}</option>
+													{% endfor %}
+												</select>
+											</div>
+										</div>
+									</div>
+									<div class="col-md-offset-1 col-md-2 col-sm-12">
+										<div class="single-model-search">
+											<h2>Body Panel</h2>
+											<div class="model-select-icon">
+												<select class="form-control" name="vehicle_type">
+													<option value="default">model</option>
+													{% for vehicle_type in vehicle_type %}
+														<option value="{{ vehicle_type }}">{{ vehicle_type }}</option>
+													{% endfor %}
+												</select>
+											</div>
+										</div>
+										<div class="single-model-search">
+											<h2>select price</h2>
+											<div class="model-select-icon">
+												<select class="form-control" name="price">
+													<option value="default">price</option>
+													{% for price in price %}
+														<option value="{{ price }}">{{ price }}</option>
+													{% endfor %}
+												</select>
+											</div>
+										</div>
+									</div>
+									<div class="col-md-2 col-sm-12">
+										<div class="single-model-search text-center">
+											<button class="welcome-btn model-search-btn" type="submit">
+												search
+											</button>
+										</div>
+									</div>
+								</form>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+		</section><!--/.welcome-hero-->
+		<!--welcome-hero end -->
