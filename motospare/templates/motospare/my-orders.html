@@ -1,0 +1,8 @@
+{% extends 'motospare/base.html' %}{% block title %}My orders | MotoSpare{% endblock %}{% block content %}
+<div class="container" style="padding-bottom:65px"><section class="page-intro"><div class="eyebrow">YOUR ACCOUNT</div><h1 style="font-size:clamp(34px,4vw,48px)">My orders</h1></section>
+{% for order in orders %}<section class="panel" style="margin-bottom:18px"><h2>{{ order.order_number }}</h2><p class="muted">Placed {{ order.created_at|date:"d M Y, H:i" }}</p>
+<div class="total-line"><span>Status</span><strong>{{ order.get_status_display }}</strong></div>
+{% for item in order.items.all %}<div class="cart-row"><div><strong>{{ item.product_name }}</strong><div class="helper">{{ item.brand }} · Qty {{ item.quantity }}</div></div><strong>₹{{ item.line_total }}</strong></div>{% endfor %}
+<div class="total-line grand"><span>Total, with shipping</span><strong>₹{{ order.total }}</strong></div></section>
+{% empty %}<section class="panel"><p>You haven't placed any orders yet.</p><a class="btn btn-primary" href="{% url 'search' %}">Shop parts</a></section>{% endfor %}
+</div>{% endblock %}
